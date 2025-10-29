@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Neo — Prompt Energy Story</title>
+<meta name="description" content="Neo — Prompt Energy story page" />
+<style>
+  :root{--bg:#050505;--neon1:#ff2df7;--neon2:#00d4ff;--muted:#98a0a6}
+  body{margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,#020203,#070708);color:#fff;direction:rtl}
+  .wrap{max-width:980px;margin:28px auto;padding:22px;background:rgba(255,255,255,0.02);border-radius:12px}
+  .logo{display:inline-block;padding:10px 14px;border-radius:8px;background:linear-gradient(90deg,var(--neon1),var(--neon2));color:#050505;font-weight:800}
+  h1{margin:8px 0}
+  .muted{color:var(--muted)}
+  .lang-switch{display:flex;gap:8px;justify-content:flex-start;margin-top:10px}
+  .lang-btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:8px;color:var(--muted);cursor:pointer}
+  .card{background:rgba(255,255,255,0.02);padding:16px;border-radius:10px;margin-top:14px}
+  .qr{margin-top:12px}
+  footer{margin-top:16px;color:var(--muted);font-size:13px;text-align:center}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="logo">NEO</div>
+      <div>
+        <h1 id="title">Prompt Energy — طاقة البرومبت</h1>
+        <div class="muted" id="subtitle">امسح رمز الـQR لاكتشاف قصة هذا التصميم المولَّد عبر الـAI.</div>
+      </div>
+    </div>
+
+    <div class="lang-switch">
+      <button class="lang-btn" data-lang="ar">العربية</button>
+      <button class="lang-btn" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="de">Deutsch</button>
+    </div>
+
+    <div class="card" id="content-ar">
+      <h2>Prompt = Power — البرومبت = طاقة</h2>
+      <p>في عصر Neo، الكلمة تصنع العوالم. كل "prompt" يولّد فكرة، وكل فكرة تتحول إلى فن يمكن ارتداؤه.</p>
+      <p class="muted">امسح الـQR لرؤية فيديو يصف كيف أصبح البرومبت هذا التصميم النهائى.</p>
+      <div class="qr"><strong>نصيحة:</strong> اصنع فيديو 10–20 ثانية لعرض الانتقال من برومبت إلى تصميم — سيشجع العملاء على المشاركة.</div>
+    </div>
+
+    <div class="card hidden" id="content-en">
+      <h2>Prompt = Power</h2>
+      <p>In the Neo era, words build worlds. Every prompt generates an idea, and every idea becomes wearable art.</p>
+      <p class="muted">Scan the QR to watch a short clip showing how the prompt became the final design.</p>
+      <div class="qr"><strong>Tip:</strong> Create a 10–20s video demonstrating the prompt→design transition — it encourages shares.</div>
+    </div>
+
+    <div class="card hidden" id="content-de">
+      <h2>Prompt = Power</h2>
+      <p>Im Neo-Zeitalter erschaffen Worte Welten. Jeder Prompt erzeugt eine Idee, und jede Idee wird zu tragbarer Kunst.</p>
+      <p class="muted">Scanne den QR, um einen kurzen Clip zu sehen, der zeigt, wie der Prompt zum finalen Design wurde.</p>
+      <div class="qr"><strong>Tipp:</strong> Erstelle ein 10–20s Video, das den Prompt→Design-Übergang zeigt — das fördert Shares.</div>
+    </div>
+
+    <div style="margin-top:12px">
+      <a id="openStory" href="#" style="background:linear-gradient(90deg,var(--neon2),var(--neon1));padding:10px 14px;border-radius:10px;color:#050505;font-weight:700;text-decoration:none">افتح القصة الآن / Open Story</a>
+      <button id="downloadQr" style="margin-left:8px;padding:8px 12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)">تحميل QR (SVG)</button>
+    </div>
+
+    <footer>© Neo — Wear the Future</footer>
+  </div>
+
+<script>
+  const langs = {ar: 'content-ar', en:'content-en', de:'content-de'};
+  document.querySelectorAll('.lang-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> {
+      const l = btn.getAttribute('data-lang');
+      Object.values(langs).forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.getElementById(langs[l]).classList.remove('hidden');
+    });
+  });
+  const LOCATION_URL = location.href;
+  document.getElementById('openStory').addEventListener('click', (e)=> { e.preventDefault(); window.open(LOCATION_URL, '_self'); });
+  document.getElementById('downloadQr').addEventListener('click', ()=>{
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 220 220'><rect width='220' height='220' rx='6' fill='#000'/><text x='50%' y='50%' fill='#fff' font-size='10' font-family='Arial' text-anchor='middle' dominant-baseline='middle'>Scan the QR on the shirt</text></svg>`;
+    const blob = new Blob([svg], {type:'image/svg+xml'}); const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'neo-promptenergy-qr.svg'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    alert('Downloaded placeholder SVG. Replace with real QR from a QR generator using this page link.');
+  });
+</script>
+</body>
+</html>
